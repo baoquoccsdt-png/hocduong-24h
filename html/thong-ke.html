@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thống kê - Học Đường 24h</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Học Đường 24h</a>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="news.html">Tin tức</a></li>
+        <li><a href="thong-ke.html" class="active">Thống kê</a></li>
+        <li><a href="loi-khuyen.html">Lời khuyên</a></li>
+        <li><a href="duong-day-nong.html">Đường dây nóng</a></li>
+      </ul>
+      <div class="nav-auth" id="authArea"></div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Thống kê nổi bật</h2>
+
+      <div class="news-grid">
+        <div class="profile-card" style="margin:0;max-width:none">
+          <h2 style="color:#fb7185">33,5%</h2>
+          <p>Học sinh THPT tại TP Thủ Đức chịu áp lực học tập mức nặng (khảo sát 421 học sinh, 2023).</p>
+        </div>
+        <div class="profile-card" style="margin:0;max-width:none">
+          <h2 style="color:#fb7185">19,9%</h2>
+          <p>Học sinh cấp 2 Việt Nam bị bắt nạt vài lần mỗi tháng (PISA 2025).</p>
+        </div>
+        <div class="profile-card" style="margin:0;max-width:none">
+          <h2 style="color:#fb7185">699 vụ</h2>
+          <p>Bạo lực học đường trên cả nước, liên quan 2.016 học sinh (cập nhật đến 5/11/2023).</p>
+        </div>
+        <div class="profile-card" style="margin:0;max-width:none">
+          <h2 style="color:#fb7185">60,8%</h2>
+          <p>Học sinh từng có hành vi bắt nạt trực tuyến (nghiên cứu 1.302 học sinh từ 12–18 tuổi).</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:40px">Số bài viết theo chủ đề</h2>
+      <div class="news-grid" id="catStats"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">Học Đường 24h</div>
+      <p>Đồ án học tập • LocalStorage chỉ dùng cho mục đích giáo dục</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/news.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cats = ['pressure', 'violence', 'solution'];
+      document.getElementById('catStats').innerHTML = cats.map(c => `
+        <div class="profile-card" style="margin:0;max-width:none">
+          <span class="cat ${getCategoryClass(c)}" style="padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600">${getCategoryName(c)}</span>
+          <h2 style="margin-top:14px">${newsData.filter(n => n.category === c).length} bài viết</h2>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
